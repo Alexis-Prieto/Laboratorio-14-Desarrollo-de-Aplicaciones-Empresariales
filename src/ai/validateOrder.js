@@ -20,6 +20,19 @@ export function validateOrder(order, catalog) {
     errors.push({ field: "address", code: "direccion" });
   }
 
+  if (!Array.isArray(order?.lines) || order.lines.length === 0) {
+    errors.push({ field: "lines", code: "vacio" });
+  } else {
+    order.lines.forEach((line, index) => {
+      const field = `lines[${index}]`;
+      const product = catalog.find((item) => item.id === line?.productId);
+      const validQuantity = Number.isInteger(line?.qty) && line.qty >= 1;
+      if (!product) errors.push({ field, code: "producto" });
+      if (!validQuantity) errors.push({ field, code: "cantidad" });
+      if (product && validQuantity && line.qty > product.stock) errors.push({ field, code: "stock" });
+    });
+  }
+
   if (!PAYMENT_METHODS.includes(order?.payment?.method)) {
     errors.push({ field: "payment", code: "pago" });
   }

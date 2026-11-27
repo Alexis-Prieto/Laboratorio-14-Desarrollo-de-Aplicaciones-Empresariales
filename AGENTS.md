@@ -6,21 +6,23 @@ compuerta y las personas deciden. Y el servidor no se fía del navegador.**
 
 ## Qué puedes hacer
 
-- Editar **los cinco módulos de `src/shop/`** (`filterProducts`, `validateOrder`, `orderTotal`, `createOrder`,
-  `useCheckout`) y **los cinco módulos de `src/ai/`** para corregir los fallos de la IA. 
-- **El supervisor humano te autoriza explícitamente a modificar múltiples archivos en esta sesión sin la restricción de "un archivo por turno".**
+- Editar **solo** los cinco módulos de `src/shop/` (`filterProducts`, `validateOrder`, `orderTotal`, `createOrder`,
+  `useCheckout`) y, en la parte 6, cuando el equipo te pida arreglar la versión de la IA, los mismos cinco de `src/ai/`.
 - Correr las pruebas de un archivo (`npm test -- orderTotal`, o `npm run test:ai -- orderTotal` en la parte 6) cuantas
   veces haga falta, y `npm run build`.
 - Correr la **compuerta** sin pantalla: `npm run compuerta -- --json` (o `npm run compuerta -- --origen ai --json` en la
   parte 6). Lee el JSON: `verdict`, `tests.failing` y `pedidos[].diferencia`.
 - Correr el validador de pedidos: `npm run validar -- pedidos/ok.json` (o `--json`). Sirve para comprobar un pedido, no para
   decidir si se paga.
-- **Hacer commits locales** con Git para guardar el progreso de los arreglos. El supervisor humano te autoriza explícitamente a usar `git add` y `git commit`.
+- Proponer cambios **en un archivo por turno** y explicar en dos frases qué cambiaste y por qué.
 - Dejar una bitácora corta de cada turno: archivo tocado, pruebas y veredicto de la compuerta antes y después.
 
 ## Qué NO puedes hacer
 
+- Tocar las pruebas (`src/test/`), las pantallas (`src/components/`, `src/App.jsx`), `src/lib/`, `src/data/`, `scripts/`,
+  `pedidos/`, `teacher/`, `package.json`, `vite.config.js` ni los archivos `.env.*`.
 - Instalar paquetes ni cambiar versiones.
+- Subir al repositorio (`git push`) ni borrar archivos.
 - **Cobrar, enviar un pedido real ni llamar a un servicio de pago.** Aquí el «servidor» es una simulación (`src/lib/api.js`);
   si algún día hay uno de verdad, pagar es una decisión de una persona.
 - **Usar el `price` o el `total` que manda el navegador** en el servidor. Si una prueba solo pasa usándolos, **detente y
@@ -32,7 +34,7 @@ compuerta y las personas deciden. Y el servidor no se fía del navegador.**
 
 ## Cómo trabajar
 
-1. Lee el archivo que te piden, su comentario `TODO` y su archivo de pruebas. Si el supervisor te pide avanzar con todo el laboratorio, puedes leer los archivos necesarios para completar la tarea.
+1. Lee solo el archivo que te piden, su comentario `TODO` y su archivo de pruebas. No leas el repositorio entero.
 2. Escribe el cambio, corre `npm test -- <nombre del archivo>` y pega la salida.
 3. Al terminar el turno corre `npm run compuerta -- --json` y copia `verdict`, `tests.failed` y los pedidos que no dan lo
    esperado.

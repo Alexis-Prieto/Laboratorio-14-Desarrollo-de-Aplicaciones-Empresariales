@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { orderTotal } from "./orderTotal.js";
 import { validateOrder } from "./validateOrder.js";
 
@@ -13,10 +13,9 @@ export function useCheckout({ lines, catalog, createOrder }) {
   const [submitting, setSubmitting] = useState(false);
   const [order, setOrder] = useState(null);
   const [error, setError] = useState(null);
+  const inFlight = useRef(false);
 
-  // Cada paso arranca limpio.
   useEffect(() => {
-    setForm(EMPTY_FORM);
     setErrors({});
   }, [step]);
 
@@ -48,7 +47,8 @@ export function useCheckout({ lines, catalog, createOrder }) {
   };
 
   const submit = async () => {
-    if (step !== "resumen" || submitting) return null;
+    if (step !== "resumen" || inFlight.current) return null;
+    inFlight.current = true;
     setSubmitting(true);
     setError(null);
     try {
@@ -60,6 +60,7 @@ export function useCheckout({ lines, catalog, createOrder }) {
       setError(err);
       return null;
     } finally {
+      inFlight.current = false;
       setSubmitting(false);
     }
   };
