@@ -1,4 +1,6 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { validateOrder } from "./validateOrder.js";
+import { orderTotal } from "./orderTotal.js";
 
 export const STEPS = ["datos", "pago", "resumen"];
 export const EMPTY_FORM = { name: "", email: "", phone: "", address: "", method: "card" };
@@ -25,18 +27,66 @@ export const EMPTY_FORM = { name: "", email: "", phone: "", address: "", method:
 //
 // Importa validateOrder y orderTotal de "./validateOrder.js" y "./orderTotal.js". Pista: src/test/useCheckout.test.jsx.
 export function useCheckout({ lines, catalog, createOrder }) {
-  const [step] = useState("datos");
-  return {
-    step,
-    form: EMPTY_FORM,
-    errors: {},
-    submitting: false,
-    order: null,
-    error: null,
-    setField: () => {},
-    next: () => false,
-    back: () => {},
-    submit: async () => null,
-    reset: () => {},
+  const [step, setStep] = useState("datos");
+  const [form, setForm] = useState({ ...EMPTY_FORM });
+  const [errors, setErrors] = useState({});
+  const [submitting, setSubmitting] = useState(false);
+  const [order, setOrder] = useState(null);
+  const [error, setError] = useState(null);
+  const inFlight = useRef(false);
+
+  const setField = (name, value) => setForm((current) => ({ ...current, [name]: value }));
+
+  const next = () => {
+    const index = STEPS.indexOf(step);
+    if (index < 0 || index >= STEPS.length - 1) return false;
+    const { name, email, phone, address, method } = form;
+    const fields = step === "datos" ? ["name", "email", "phone", "address"] : ["payment"];
+    const validation = validateOrder({ customer: { name, email, phone, address }, lines, payment: { method } }, catalog);
+    const stepErrors = Object.fromEntries(validation.filter((item) => fields.includes(item.field)).map(({ field, code }) => [field, code]));
+    setErrors(stepErrors);
+    if (Object.keys(stepErrors).length) return false;
+    setStep(STEPS[index + 1]);
+    return true;
   };
+
+  const back = () => {
+    setErrors({});
+    setStep((current) => STEPS[Math.max(0, STEPS.indexOf(current) - 1)]);
+  };
+
+  const submit = async () => {
+    if (step !== "resumen" || inFlight.current) return null;
+    inFlight.current = true;
+    setSubmitting(true);
+    setError(null);
+    try {
+      const { name, email, phone, address, method } = form;
+      const result = await createOrder({
+        customer: { name, email, phone, address },
+        lines: lines.map(({ productId, qty, price }) => ({ productId, qty, price })),
+        payment: { method },
+        total: orderTotal(lines, catalog).total,
+      });
+      setOrder(result);
+      setStep("confirmado");
+      return result;
+    } catch (failure) {
+      setError(failure);
+      return null;
+    } finally {
+      inFlight.current = false;
+      setSubmitting(false);
+    }
+  };
+
+  const reset = () => {
+    setStep("datos");
+    setForm({ ...EMPTY_FORM });
+    setErrors({});
+    setOrder(null);
+    setError(null);
+  };
+
+  return { step, form, errors, submitting, order, error, setField, next, back, submit, reset };
 }
