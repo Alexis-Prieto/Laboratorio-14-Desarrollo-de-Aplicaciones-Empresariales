@@ -7,8 +7,7 @@
 **Repositorio de entrega:** https://github.com/Alexis-Prieto/Laboratorio-14-Desarrollo-de-Aplicaciones-Empresariales  
 **Commit local de implementación registrado anteriormente:** `bb8665f`  
 **Identificador de la copia ZIP recibida:** `31b0e42b580d8ad43db320481f95b13ebf7a3ad2`  
-**Estudiante / integrantes:** [Completar con los nombres reales]  
-**Distribución del trabajo:** [Completar según las actividades realizadas por cada integrante]
+**Estudiante / integrantes:** Alexis Prieto
 
 > **Alcance:** Se documenta la implementación principal, la revisión de la versión IA y sus resultados. El código y las rutas se contrastaron con el ZIP final facilitado. Los resultados históricos de Vitest, compuertas y compilación provienen del registro previo; se ejecutó nuevamente el validador de los cuatro pedidos en ambos orígenes. Las capturas no adjuntas, los diffs históricos y las decisiones personales sin registro se distinguen de los resultados comprobados. No se realizó ningún pago real.
 
