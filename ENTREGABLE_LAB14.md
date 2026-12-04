@@ -5,9 +5,12 @@
 **Proyecto:** Tienda con checkout revisado por pruebas  
 **Herramientas:** JavaScript, React, Vite, Vitest, Node.js y Cline  
 **Repositorio de entrega:** https://github.com/Alexis-Prieto/Laboratorio-14-Desarrollo-de-Aplicaciones-Empresariales  
-**Commit final informado por el estudiante:** `bb8665f`
+**Commit local de implementación registrado anteriormente:** `bb8665f`  
+**Identificador de la copia ZIP recibida:** `31b0e42b580d8ad43db320481f95b13ebf7a3ad2`  
+**Estudiante / integrantes:** [Completar con los nombres reales]  
+**Distribución del trabajo:** [Completar según las actividades realizadas por cada integrante]
 
-> **Alcance de este documento:** Los resultados numéricos se basan en las salidas registradas durante el desarrollo y en las evidencias comunicadas por el estudiante. Los espacios para capturas, las pruebas manuales no confirmadas y las decisiones humanas no registradas se identifican como pendientes. El commit final se observa en la salida local de Git compartida por el estudiante (`bb8665f`); no se ha verificado su publicación remota. Las explicaciones de los archivos de infraestructura se contrastaron con el ZIP original del docente, no con una copia final del equipo.
+> **Alcance:** Se documenta la implementación principal, la revisión de la versión IA y sus resultados. El código y las rutas se contrastaron con el ZIP final facilitado. Los resultados históricos de Vitest, compuertas y compilación provienen del registro previo; se ejecutó nuevamente el validador de los cuatro pedidos en ambos orígenes. Las capturas no adjuntas, los diffs históricos y las decisiones personales sin registro se distinguen de los resultados comprobados. No se realizó ningún pago real.
 
 ---
 
@@ -37,7 +40,7 @@ Comando para iniciar el servidor de desarrollo:
 npm.cmd run dev
 ```
 
-El estudiante indicó que la aplicación funcionaba correctamente. **No se conservó en esta conversación una salida inicial completa de este comando ni una captura histórica del navegador.**
+El estudiante indicó que la aplicación funcionaba correctamente. **No se dispone de la salida inicial completa ni de una captura histórica del navegador en los archivos revisados.**
 
 ### Restricciones de `AGENTS.md`
 
@@ -72,41 +75,13 @@ La primera compuerta registrada después de implementar `filterProducts` mostró
 
 La compuerta anterior al cambio de `filterProducts` fue intentada, pero no se recuperó su JSON. Por ello se registra como **evidencia histórica no disponible**.
 
-### EVIDENCIAS REQUERIDAS
+### Evidencias para adjuntar
 
-**Evidencia 1.1 — Versión de Node.js**
+- **Evidencia 1.1 — Versión de Node.js.** Comando: `node -v`. Mostrar: comando y salida en la terminal. [Adjuntar evidencia real si está disponible].
+- **Evidencia 1.2 — Proyecto en ejecución.** Comando: `npm.cmd run dev`. Mostrar: terminal con Vite iniciado y, si se desea, una captura separada de la tienda. Estado: captura histórica inicial no disponible; una captura nueva debe identificarse como actual. [Adjuntar evidencia real si está disponible].
+- **Evidencia 1.3a — Estructura del proyecto.** [Adjuntar evidencia real si está disponible].
+- **Evidencia 1.3 — Contrato de trabajo.** Comando: `Get-Content .\AGENTS.md`. Mostrar: fragmento legible del contrato. [Adjuntar evidencia real si está disponible].
 
-- **Comando:** `node -v`
-- **Archivo que debe abrirse:** ninguno.
-- **Acción:** ejecutar el comando en PowerShell.
-- **Resultado esperado:** mostrar la versión instalada; durante el laboratorio se observó `v22.17.1`.
-- **Debe aparecer:** comando y salida en la terminal.
-- **Texto sugerido:** «Se comprobó la versión de Node.js utilizada en el laboratorio».
-
-**Evidencia 1.2 — Proyecto en ejecución**
-
-- **Comando:** `npm.cmd run dev`
-- **Archivo que debe abrirse:** ninguno; abrir la dirección local indicada por Vite.
-- **Acción:** iniciar la tienda y visualizarla en el navegador.
-- **Resultado esperado:** tienda disponible en el navegador.
-- **Debe aparecer:** terminal con Vite iniciado y, si se desea, una captura separada de la tienda.
-- **Texto sugerido:** «Se ejecutó el proyecto existente sin crear una aplicación nueva».
-- **Estado:** captura histórica inicial no disponible; una captura nueva debe identificarse como actual.
-
-**Evidencia 1.3a — Estructura del proyecto**
-
-- Abrir el Explorador de VS Code y expandir `src/shop`, `src/ai`, `src/test`, `scripts` y `pedidos`.
-- Capturar la estructura con nombres visibles. No se ha generado una captura nueva.
-- Texto sugerido: «El proyecto separa la lógica de la tienda, la versión IA, las pruebas y los scripts de verificación».
-
-**Evidencia 1.3 — Contrato de trabajo**
-
-- **Comando:** `Get-Content .\AGENTS.md`
-- **Archivo que debe abrirse:** `C:\Users\Alumno\Desktop\Lab14 - Empresariales\AGENTS.md`.
-- **Acción:** mostrar las secciones de permisos, restricciones y revisión.
-- **Resultado esperado:** reglas visibles.
-- **Debe aparecer:** fragmento legible del contrato.
-- **Texto sugerido:** «El trabajo se realizó bajo las restricciones del archivo AGENTS.md».
 
 ---
 
@@ -118,7 +93,7 @@ El proyecto utiliza una simulación del servidor para representar la creación d
 
 ### ¿Por qué existe una espera de 400 ms?
 
-La espera representa una operación asíncrona de red: permite observar el estado de envío mientras se espera una respuesta. En el ZIP original, `src/lib/api.js` contiene `await wait(400);` seguido de `return createOrder(payload, PRODUCTS);` (líneas 10–11). `placeOrder` equivale a una llamada simulada al servidor, no a una petición HTTP real.
+La espera representa una operación asíncrona de red: permite observar el estado de envío mientras se espera una respuesta. En la copia final, `src/lib/api.js` contiene `await wait(400);` seguido de `return createOrder(payload, PRODUCTS);` (líneas 10–11). `placeOrder` equivale a una llamada simulada al servidor, no a una petición HTTP real.
 
 ### ¿Qué almacena cada línea del carrito?
 
@@ -128,7 +103,7 @@ El contrato de las pruebas y del checkout muestra líneas con:
 - `qty`: cantidad.
 - `price`: precio que vio o guardó el cliente.
 
-En el ZIP original, `useCart.js` confirma esta estructura al añadir una línea nueva: `{ productId: product.id, qty: 1, price: product.price }`. El hook guarda `lines` en `localStorage` con la clave `dae-s14-cart`, mediante un efecto. El precio es el que tenía el producto cuando se agregó.
+En la copia final, `useCart.js` confirma esta estructura al añadir una línea nueva: `{ productId: product.id, qty: 1, price: product.price }`. El hook guarda `lines` en `localStorage` con la clave `dae-s14-cart`, mediante un efecto. El precio es el que tenía el producto cuando se agregó.
 
 ### ¿Por qué el precio del carrito pertenece al cliente?
 
@@ -138,30 +113,15 @@ El carrito se mantiene en el navegador. Sus datos pueden quedar desactualizados 
 
 La inyección de `createOrder` separa el manejo del formulario del mecanismo que envía el pedido. También permite que las pruebas sustituyan esa función por una implementación controlada y decidan cuándo responde o falla.
 
-### Información pendiente
+### Verificación de la arquitectura
 
-Se revisaron estos tres archivos en el ZIP original. `Checkout.jsx` llama a `useCheckout({ lines, catalog, createOrder: placeOrder })`: así se inyecta la función que representa al servidor y se facilita sustituirla en las pruebas. Los archivos estaban protegidos por `AGENTS.md`; falta contrastar visualmente la copia local final y adjuntar capturas.
+Los tres archivos se contrastaron con la copia final. `Checkout.jsx` llama a `useCheckout({ lines, catalog, createOrder: placeOrder })`: así se inyecta la función que representa al servidor y se facilita sustituirla en las pruebas. Las capturas del editor deben adjuntarse por separado.
 
-### EVIDENCIAS REQUERIDAS
+### Evidencias para adjuntar
 
-**Evidencia 2.1 — Simulación de API**
+- **Evidencia 2.1 — Simulación de API.** Comando: `Get-Content .\src\lib\api.js`. Mostrar: líneas relevantes del archivo. Estado: pendiente de comprobación visual. [Adjuntar evidencia real si está disponible].
+- **Evidencia 2.2 — Datos del carrito e inyección.** Comando: `Get-Content .\src\lib\useCart.js`. Mostrar: fragmentos legibles. [Adjuntar evidencia real si está disponible].
 
-- **Comando:** `Get-Content .\src\lib\api.js`
-- **Archivo que debe abrirse:** `C:\Users\Alumno\Desktop\Lab14 - Empresariales\src\lib\api.js`.
-- **Acción:** localizar la espera y la llamada al creador del pedido.
-- **Resultado esperado:** identificar el comportamiento asíncrono y la duración real.
-- **Debe aparecer:** líneas relevantes del archivo.
-- **Texto sugerido:** «La API del proyecto simula la respuesta asíncrona de un servidor».
-- **Estado:** pendiente de comprobación visual.
-
-**Evidencia 2.2 — Datos del carrito e inyección**
-
-- **Comando:** `Get-Content .\src\lib\useCart.js`
-- **Archivos que deben abrirse:** `C:\Users\Alumno\Desktop\Lab14 - Empresariales\src\lib\useCart.js` y `C:\Users\Alumno\Desktop\Lab14 - Empresariales\src\shop\useCheckout.js`.
-- **Acción:** identificar las líneas del carrito y el argumento `createOrder`.
-- **Resultado esperado:** localizar los datos del carrito y la dependencia inyectada.
-- **Debe aparecer:** fragmentos legibles.
-- **Texto sugerido:** «El carrito pertenece al cliente; el checkout recibe la función de creación como dependencia».
 
 ---
 
@@ -171,11 +131,19 @@ Se revisaron estos tres archivos en el ZIP original. `Checkout.jsx` llama a `use
 
 La función filtra el catálogo sin modificar el arreglo original. Combina búsqueda, categoría y precio máximo.
 
-### Código implementado (según los fragmentos informados por Cline; contrastar con el archivo final)
+### Código final verificado
 
-Archivo: `C:\Users\Alumno\Desktop\Lab14 - Empresariales\src\shop\filterProducts.js`
+Archivo: `src/shop/filterProducts.js`
 
 ```javascript
+// TODO (parte 1): filtrar el catálogo del cliente. Es una función PURA: no muta `products`.
+//
+//   query     texto que se busca en el nombre; sin distinguir mayúsculas y sin espacios en los bordes ("" no filtra)
+//   category  nombre de una categoría; "all" (o "") no filtra
+//   maxPrice  precio máximo en CÉNTIMOS, inclusive; null no filtra
+//
+// Los tres filtros se COMBINAN: un producto aparece solo si cumple todos los que están activos.
+// Devuelve un arreglo nuevo con el orden original. Pista: src/test/filterProducts.test.js.
 export function filterProducts(products, { query = "", category = "all", maxPrice = null } = {}) {
   const normalizedQuery = query.trim().toLowerCase();
 
@@ -215,26 +183,11 @@ Con búsqueda `mouse`, categoría `Ratones` y precio máximo de `6000` céntimos
 
 Buscar `mouse` y seleccionar `Teclados` es especialmente útil: si los filtros se combinan correctamente, el resultado debe estar vacío, porque un producto debe cumplir la búsqueda **y** la categoría. Una implementación con `||` podría mostrar ratones o teclados por separado.
 
-### EVIDENCIAS REQUERIDAS
+### Evidencias para adjuntar
 
-**Evidencia 3.1 — Implementación de filtros**
+- **Evidencia 3.1 — Implementación de filtros.** Comando: `git --no-pager diff -- src/shop/filterProducts.js`. Mostrar: normalización y tres filtros. [Adjuntar evidencia real si está disponible].
+- **Evidencia 3.2 — Pruebas de filtros.** Comando: `npm.cmd test -- filterProducts`. Mostrar: resumen de Vitest. [Adjuntar evidencia real si está disponible].
 
-- **Comando:** `git --no-pager diff -- src/shop/filterProducts.js`
-- **Archivo que debe abrirse:** `C:\Users\Alumno\Desktop\Lab14 - Empresariales\src\shop\filterProducts.js`.
-- **Acción:** mostrar el código o diff disponible.
-- **Resultado esperado:** condiciones combinadas mediante `&&`.
-- **Debe aparecer:** normalización y tres filtros.
-- **Texto sugerido:** «La función combina los filtros y devuelve un nuevo arreglo».
-- **Nota:** si el commit incorporó el cambio, el diff de trabajo puede estar vacío; mostrar entonces el código o el diff del commit correspondiente.
-
-**Evidencia 3.2 — Pruebas de filtros**
-
-- **Comando:** `npm.cmd test -- filterProducts`
-- **Archivo que debe abrirse:** ninguno.
-- **Acción:** ejecutar la prueba.
-- **Resultado histórico registrado:** 10 aprobadas de 10.
-- **Debe aparecer:** resumen de Vitest.
-- **Texto sugerido:** «Las pruebas específicas comprueban búsqueda, categoría, precio y combinación».
 
 ---
 
@@ -282,29 +235,39 @@ Los códigos del validador se interpretan así en las evidencias del laboratorio
 
 El código 2 se observó posteriormente en la versión IA original para un producto desconocido.
 
-### EVIDENCIAS REQUERIDAS
+### Evidencias para adjuntar
 
-**Evidencia 4.1 — Validación histórica inicial**
+- **Evidencia 4.1 — Validación histórica inicial.** Mostrar: salida y código de salida originales. [Adjuntar evidencia real si está disponible].
 
-- **Comando histórico:** `npm.cmd run validar -- pedidos/email-malo.json`
-- **Archivo que debe abrirse:** salida o captura original conservada por el estudiante.
-- **Acción:** mostrar la evidencia histórica registrada.
-- **Resultado histórico:** el correo inválido fue aceptado y devolvió código 0.
-- **Debe aparecer:** salida y código de salida originales.
-- **Texto sugerido:** «Antes de implementar la validación, el programa aceptaba un correo inválido».
-- **Importante:** no ejecutar el código actual y presentar su resultado como si fuera histórico.
 
 ---
 
 ## Paso 5. Implementación de `validateOrder`
 
-### Código implementado (según los fragmentos informados por Cline; contrastar con el archivo final)
+### Código final verificado
 
-Archivo: `C:\Users\Alumno\Desktop\Lab14 - Empresariales\src\shop\validateOrder.js`
+Archivo: `src/shop/validateOrder.js`
 
 ```javascript
 export const PAYMENT_METHODS = ["card", "yape"];
 
+// TODO (parte 2): validar un pedido COMPLETO y devolver TODOS los errores, cada uno como { field, code }.
+// Es la validación del SERVIDOR: el formulario puede repetirla para ayudar, pero esta es la que cuenta.
+//
+//   order = { customer: { name, email, phone, address }, lines: [{ productId, qty, price }], payment: { method } }
+//
+//   field "name"        code "nombre"     el nombre, recortado, tiene al menos 3 letras
+//   field "email"       code "email"      forma usuario@dominio.ext, sin espacios
+//   field "phone"       code "telefono"   9 dígitos y empieza con 9
+//   field "address"     code "direccion"  al menos 5 caracteres
+//   field "lines"       code "vacio"      el pedido tiene al menos una línea
+//   field "lines[i]"    code "producto"   el producto existe en el catálogo
+//                       code "cantidad"   qty es un ENTERO mayor o igual que 1
+//                       code "stock"      qty no pasa de las existencias del producto
+//   field "payment"     code "pago"       el medio es uno de PAYMENT_METHODS
+//
+// Un pedido sin errores devuelve []. Un dato que no es texto (null, número) cuenta como inválido, no revienta.
+// Pista: las pruebas están en src/test/validateOrder.test.js.
 export function validateOrder(order, catalog) {
   const errors = [];
   const customer = order?.customer;
@@ -312,18 +275,12 @@ export function validateOrder(order, catalog) {
   if (typeof customer?.name !== "string" || customer.name.trim().length < 3) {
     errors.push({ field: "name", code: "nombre" });
   }
-
-  if (
-    typeof customer?.email !== "string" ||
-    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customer.email)
-  ) {
+  if (typeof customer?.email !== "string" || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customer.email)) {
     errors.push({ field: "email", code: "email" });
   }
-
   if (typeof customer?.phone !== "string" || !/^9\d{8}$/.test(customer.phone)) {
     errors.push({ field: "phone", code: "telefono" });
   }
-
   if (typeof customer?.address !== "string" || customer.address.trim().length < 5) {
     errors.push({ field: "address", code: "direccion" });
   }
@@ -338,7 +295,6 @@ export function validateOrder(order, catalog) {
 
       if (!product) errors.push({ field, code: "producto" });
       if (!validQuantity) errors.push({ field, code: "cantidad" });
-
       if (product && validQuantity && line.qty > product.stock) {
         errors.push({ field, code: "stock" });
       }
@@ -399,67 +355,42 @@ La compuerta final registró los cuatro pedidos con `ok: true`. Además, inmedia
 
 Estos resultados corresponden al paso 5; los totales de cero eran esperados porque aún faltaba implementar `orderTotal`. No confundir con las ejecuciones finales.
 
-### EVIDENCIAS REQUERIDAS
+### Evidencias para adjuntar
 
-**Evidencia 5.1 — Validación y pruebas**
+- **Evidencia 5.1 — Validación y pruebas.** Comando: `npm.cmd test -- validateOrder`. Mostrar: código y resumen de Vitest, en capturas separadas si es necesario. [Adjuntar evidencia real si está disponible].
+- **Evidencia 5.2 — Cuatro pedidos.** Mostrar: cada salida con su código. Estado: las capturas individuales actuales están pendientes. [Adjuntar evidencia real si está disponible].
 
-- **Comando:** `npm.cmd test -- validateOrder`
-- **Archivo que debe abrirse:** `C:\Users\Alumno\Desktop\Lab14 - Empresariales\src\shop\validateOrder.js`.
-- **Acción:** mostrar las validaciones de líneas y ejecutar la prueba.
-- **Resultado esperado:** 25 pruebas aprobadas.
-- **Debe aparecer:** código y resumen de Vitest, en capturas separadas si es necesario.
-- **Texto sugerido:** «La validación comprueba los datos del cliente y cada línea del pedido».
-
-**Evidencia 5.2 — Cuatro pedidos**
-
-- **Comandos:**
-
-```powershell
-npm.cmd run validar -- pedidos/ok.json
-echo $LASTEXITCODE
-npm.cmd run validar -- pedidos/email-malo.json
-echo $LASTEXITCODE
-npm.cmd run validar -- pedidos/cantidad-mal.json
-echo $LASTEXITCODE
-npm.cmd run validar -- pedidos/precio-alterado.json
-echo $LASTEXITCODE
-```
-
-- **Archivo que debe abrirse:** ninguno.
-- **Acción:** ejecutar cada comando y capturar la salida actual.
-- **Resultado esperado:** válido, email inválido, errores de líneas y precio oficial, respectivamente.
-- **Debe aparecer:** cada salida con su código.
-- **Texto sugerido:** «El validador identifica pedidos válidos e inválidos sin confiar en el precio del cliente».
-- **Estado:** las capturas individuales actuales están pendientes.
 
 ---
 
 ## Paso 6. Implementación de `orderTotal`
 
-### Código implementado (según los fragmentos informados por Cline; contrastar con el archivo final)
+### Código final verificado
 
-Archivo: `C:\Users\Alumno\Desktop\Lab14 - Empresariales\src\shop\orderTotal.js`
+Archivo: `src/shop/orderTotal.js`
 
 ```javascript
-export const SHIPPING_COST = 1000;
-export const FREE_SHIPPING_FROM = 20000;
+export const SHIPPING_COST = 1000; // S/ 10.00
+export const FREE_SHIPPING_FROM = 20000; // envío gratis desde S/ 200.00, inclusive
 
+// TODO (parte 3): calcular el total de un pedido. Todo en ENTEROS (céntimos).
+//
+//   lines    [{ productId, qty, price? }]   `price` es lo que vio el navegador: NO se usa
+//   catalog  [{ id, price, ... }]           el precio que vale es el del catálogo
+//
+//   subtotal = suma de (precio del catálogo x qty)
+//   shipping = SHIPPING_COST, salvo que el subtotal sea 0 (nada que enviar) o llegue a FREE_SHIPPING_FROM (inclusive)
+//   total    = subtotal + shipping
+//
+// Un productId que no está en el catálogo lanza un Error ("Producto desconocido: 42").
+// Devuelve { subtotal, shipping, total }. Pista: src/test/orderTotal.test.js.
 export function orderTotal(lines, catalog) {
   const subtotal = lines.reduce((sum, line) => {
     const product = catalog.find((item) => item.id === line.productId);
-
-    if (!product) {
-      throw new Error(`Producto desconocido: ${line.productId}`);
-    }
-
+    if (!product) throw new Error(`Producto desconocido: ${line.productId}`);
     return sum + product.price * line.qty;
   }, 0);
-
-  const shipping =
-    subtotal === 0 || subtotal >= FREE_SHIPPING_FROM
-      ? 0
-      : SHIPPING_COST;
-
+  const shipping = subtotal === 0 || subtotal >= FREE_SHIPPING_FROM ? 0 : SHIPPING_COST;
   return { subtotal, shipping, total: subtotal + shipping };
 }
 ```
@@ -480,7 +411,7 @@ npm.cmd test -- orderTotal
 
 Resultado observado: **9 pruebas aprobadas de 9**.
 
-El archivo original `pedidos/precio-alterado.json` contiene `productId: 5`, `qty: 1`, `price: 1` y `total: 1` (ambos importes declarados equivalen a S/ 0.01). El catálogo oficial identifica el producto como Monitor 24 pulgadas, con precio de **59 900 céntimos**, equivalente a **S/ 599.00**. Como supera S/ 200.00, el envío es gratuito. La prueba de manipulación comprueba que se ignore el precio recibido. El validador mostró:
+El archivo `pedidos/precio-alterado.json` contiene `productId: 5`, `qty: 1`, `price: 1` y `total: 1` (ambos importes declarados equivalen a S/ 0.01). El catálogo oficial identifica el producto como Monitor 24 pulgadas, con precio de **59 900 céntimos**, equivalente a **S/ 599.00**. Como supera S/ 200.00, el envío es gratuito. La prueba de manipulación comprueba que se ignore el precio recibido. El validador mostró:
 
 ```text
 OK pedido válido: 1 línea(s), total S/ 599.00 (envío S/ 0.00)
@@ -490,35 +421,34 @@ OK pedido válido: 1 línea(s), total S/ 599.00 (envío S/ 0.00)
 
 Trabajar con enteros evita que representaciones de punto flotante introduzcan pequeñas diferencias al sumar importes monetarios. La conversión a soles se deja para la presentación.
 
-### EVIDENCIAS REQUERIDAS
+### Evidencias para adjuntar
 
-**Evidencia 6.1 — Cálculo y límite de envío**
+- **Evidencia 6.1 — Cálculo y límite de envío.** Comando: `npm.cmd test -- orderTotal`. Mostrar: uso de `product.price` y condición `>=`. [Adjuntar evidencia real si está disponible].
+- **Evidencia 6.2 — Precio manipulado.** Comando: `npm.cmd run validar -- pedidos/precio-alterado.json`. Mostrar: salida completa. [Adjuntar evidencia real si está disponible].
 
-- **Comando:** `npm.cmd test -- orderTotal`
-- **Archivo que debe abrirse:** `C:\Users\Alumno\Desktop\Lab14 - Empresariales\src\shop\orderTotal.js`.
-- **Acción:** mostrar el cálculo y ejecutar las pruebas.
-- **Resultado esperado:** 9 pruebas aprobadas.
-- **Debe aparecer:** uso de `product.price` y condición `>=`.
-- **Texto sugerido:** «El total se calcula en céntimos con el catálogo oficial».
-
-**Evidencia 6.2 — Precio manipulado**
-
-- **Comando:** `npm.cmd run validar -- pedidos/precio-alterado.json`
-- **Archivo que debe abrirse:** ninguno.
-- **Acción:** ejecutar el validador.
-- **Resultado esperado:** total S/ 599.00 y envío S/ 0.00.
-- **Debe aparecer:** salida completa.
-- **Texto sugerido:** «El precio alterado del cliente no modifica el total calculado con el catálogo».
 
 ---
 
 ## Paso 7. Implementación de `createOrder`
 
-### Código implementado (según los fragmentos informados por Cline; contrastar con el archivo final)
+### Código final verificado
 
-Archivo: `C:\Users\Alumno\Desktop\Lab14 - Empresariales\src\shop\createOrder.js`
+Archivo: `src/shop/createOrder.js`
 
 ```javascript
+// TODO (parte 4): la lógica del SERVIDOR al recibir un pedido (en el curso sería la vista de Django REST Framework).
+//
+//   payload  { customer, lines, payment, total? }   `total` es el que calculó el navegador: NO se usa
+//   catalog  el catálogo del servidor
+//
+// 1. Valida el pedido COMPLETO con validateOrder. Si hay errores, lanza un Error("Pedido inválido") con una propiedad
+//    `errors` (el arreglo de validateOrder): Object.assign(new Error("Pedido inválido"), { errors }).
+// 2. Calcula subtotal, envío y total con orderTotal y el catálogo.
+// 3. Devuelve el pedido creado: { id, status: "creado", customer, payment, lines, subtotal, shipping, total }
+//    - id con la forma "PED-0001", "PED-0002"... (un contador del módulo)
+//    - lines: [{ productId, name, qty, unitPrice }] con el nombre y el precio del CATÁLOGO (el precio de ese momento)
+//
+// Es una función async: devuelve una promesa. Pista: src/test/createOrder.test.js.
 import { validateOrder } from "./validateOrder.js";
 import { orderTotal } from "./orderTotal.js";
 
@@ -526,22 +456,12 @@ let nextOrderId = 1;
 
 export async function createOrder(payload, catalog) {
   const errors = validateOrder(payload, catalog);
-
-  if (errors.length) {
-    throw Object.assign(new Error("Pedido inválido"), { errors });
-  }
+  if (errors.length) throw Object.assign(new Error("Pedido inválido"), { errors });
 
   const totals = orderTotal(payload.lines, catalog);
-
   const lines = payload.lines.map((line) => {
     const product = catalog.find((item) => item.id === line.productId);
-
-    return {
-      productId: product.id,
-      name: product.name,
-      qty: line.qty,
-      unitPrice: product.price,
-    };
+    return { productId: product.id, name: product.name, qty: line.qty, unitPrice: product.price };
   });
 
   return {
@@ -577,24 +497,18 @@ Resultado observado: **12 pruebas aprobadas de 12**.
 
 Una persona podría enviar directamente un pedido con un correo inválido, una cantidad superior al stock o un total de `1`. La interfaz no participa en esa solicitud. El servidor simulado debe rechazar los datos inválidos y, para una solicitud válida, recalcular el importe con el catálogo.
 
-### EVIDENCIAS REQUERIDAS
+### Evidencias para adjuntar
 
-**Evidencia 7.1 — Revalidación del servidor**
+- **Evidencia 7.1 — Revalidación del servidor.** Comando: `npm.cmd test -- createOrder`. Mostrar: código relevante y salida de Vitest. [Adjuntar evidencia real si está disponible].
 
-- **Comando:** `npm.cmd test -- createOrder`
-- **Archivo que debe abrirse:** `C:\Users\Alumno\Desktop\Lab14 - Empresariales\src\shop\createOrder.js`.
-- **Acción:** mostrar las llamadas a `validateOrder` y `orderTotal`, y ejecutar las pruebas.
-- **Resultado esperado:** 12 pruebas aprobadas.
-- **Debe aparecer:** código relevante y salida de Vitest.
-- **Texto sugerido:** «El servidor simulado vuelve a validar y recalcula el pedido».
 
 ---
 
 ## Paso 8. Implementación de `useCheckout`
 
-### Código implementado (según los fragmentos informados por Cline; contrastar con el archivo final)
+### Código final verificado
 
-Archivo: `C:\Users\Alumno\Desktop\Lab14 - Empresariales\src\shop\useCheckout.js`
+Archivo: `src/shop/useCheckout.js`
 
 ```javascript
 import { useRef, useState } from "react";
@@ -602,15 +516,29 @@ import { validateOrder } from "./validateOrder.js";
 import { orderTotal } from "./orderTotal.js";
 
 export const STEPS = ["datos", "pago", "resumen"];
+export const EMPTY_FORM = { name: "", email: "", phone: "", address: "", method: "card" };
 
-export const EMPTY_FORM = {
-  name: "",
-  email: "",
-  phone: "",
-  address: "",
-  method: "card",
-};
-
+// TODO (parte 5): el hook del checkout por pasos. Los pasos son "datos" -> "pago" -> "resumen" y, al crearse el
+// pedido, "confirmado". Recibe { lines, catalog, createOrder }: createOrder es la función que habla con el servidor
+// (se inyecta, como fetchPlans en la S11: así la prueba controla cuándo y cómo responde).
+//
+// Devuelve { step, form, errors, submitting, order, error, setField, next, back, submit, reset }:
+//
+//   step, form   el paso actual y todo lo escrito (name, email, phone, address, method). Empieza en "datos" con EMPTY_FORM.
+//   setField(name, value)  actualiza un campo del formulario sin tocar los demás.
+//   next()       valida SOLO los campos del paso actual con validateOrder (datos: name, email, phone, address; pago: payment).
+//                Si hay errores: `errors` queda como { campo: código } (por ejemplo { email: "email" }), no avanza y
+//                devuelve false. Si no: borra los errores, avanza un paso y devuelve true. Desde "resumen" no hace nada.
+//   back()       vuelve un paso (no baja de "datos"), borra errores y CONSERVA todo lo escrito.
+//   submit()     solo en "resumen". Llama UNA vez a createOrder({ customer, lines, payment, total }) donde lines son
+//                { productId, qty, price } de las líneas del carrito y total es orderTotal(...).total (provisional).
+//                Mientras espera, submitting es true. Si responde: guarda `order` y pasa a "confirmado". Si falla:
+//                guarda el error en `error`, vuelve a submitting false y se queda en "resumen" para reintentar.
+//                Una segunda llamada mientras hay una en vuelo NO envía otro pedido, ni siquiera si ocurre en el mismo
+//                instante (antes de que React dibuje de nuevo).
+//   reset()      vuelve a empezar.
+//
+// Importa validateOrder y orderTotal de "./validateOrder.js" y "./orderTotal.js". Pista: src/test/useCheckout.test.jsx.
 export function useCheckout({ lines, catalog, createOrder }) {
   const [step, setStep] = useState("datos");
   const [form, setForm] = useState({ ...EMPTY_FORM });
@@ -620,72 +548,39 @@ export function useCheckout({ lines, catalog, createOrder }) {
   const [error, setError] = useState(null);
   const inFlight = useRef(false);
 
-  const setField = (name, value) =>
-    setForm((current) => ({ ...current, [name]: value }));
+  const setField = (name, value) => setForm((current) => ({ ...current, [name]: value }));
 
   const next = () => {
     const index = STEPS.indexOf(step);
-
     if (index < 0 || index >= STEPS.length - 1) return false;
-
     const { name, email, phone, address, method } = form;
-
-    const fields =
-      step === "datos"
-        ? ["name", "email", "phone", "address"]
-        : ["payment"];
-
-    const validation = validateOrder(
-      {
-        customer: { name, email, phone, address },
-        lines,
-        payment: { method },
-      },
-      catalog
-    );
-
-    const stepErrors = Object.fromEntries(
-      validation
-        .filter((item) => fields.includes(item.field))
-        .map(({ field, code }) => [field, code])
-    );
-
+    const fields = step === "datos" ? ["name", "email", "phone", "address"] : ["payment"];
+    const validation = validateOrder({ customer: { name, email, phone, address }, lines, payment: { method } }, catalog);
+    const stepErrors = Object.fromEntries(validation.filter((item) => fields.includes(item.field)).map(({ field, code }) => [field, code]));
     setErrors(stepErrors);
-
     if (Object.keys(stepErrors).length) return false;
-
     setStep(STEPS[index + 1]);
     return true;
   };
 
   const back = () => {
     setErrors({});
-    setStep((current) =>
-      STEPS[Math.max(0, STEPS.indexOf(current) - 1)]
-    );
+    setStep((current) => STEPS[Math.max(0, STEPS.indexOf(current) - 1)]);
   };
 
   const submit = async () => {
     if (step !== "resumen" || inFlight.current) return null;
-
     inFlight.current = true;
     setSubmitting(true);
     setError(null);
-
     try {
       const { name, email, phone, address, method } = form;
-
       const result = await createOrder({
         customer: { name, email, phone, address },
-        lines: lines.map(({ productId, qty, price }) => ({
-          productId,
-          qty,
-          price,
-        })),
+        lines: lines.map(({ productId, qty, price }) => ({ productId, qty, price })),
         payment: { method },
         total: orderTotal(lines, catalog).total,
       });
-
       setOrder(result);
       setStep("confirmado");
       return result;
@@ -706,19 +601,7 @@ export function useCheckout({ lines, catalog, createOrder }) {
     setError(null);
   };
 
-  return {
-    step,
-    form,
-    errors,
-    submitting,
-    order,
-    error,
-    setField,
-    next,
-    back,
-    submit,
-    reset,
-  };
+  return { step, form, errors, submitting, order, error, setField, next, back, submit, reset };
 }
 ```
 
@@ -738,16 +621,10 @@ npm.cmd test -- useCheckout
 
 Resultado observado: **18 pruebas aprobadas de 18**.
 
-### EVIDENCIAS REQUERIDAS
+### Evidencias para adjuntar
 
-**Evidencia 8.1 — Hook y doble envío**
+- **Evidencia 8.1 — Hook y doble envío.** Comando: `npm.cmd test -- useCheckout`. Mostrar: guardia antes de la llamada asíncrona. [Adjuntar evidencia real si está disponible].
 
-- **Comando:** `npm.cmd test -- useCheckout`
-- **Archivo que debe abrirse:** `C:\Users\Alumno\Desktop\Lab14 - Empresariales\src\shop\useCheckout.js`.
-- **Acción:** mostrar `inFlight`, la función `submit` y el resumen de pruebas.
-- **Resultado esperado:** 18 pruebas aprobadas.
-- **Debe aparecer:** guardia antes de la llamada asíncrona.
-- **Texto sugerido:** «El hook conserva el formulario y bloquea envíos simultáneos».
 
 ---
 
@@ -767,7 +644,7 @@ npm.cmd run dev
 - Agregar dos unidades de Mouse inalámbrico M3 (S/ 59 cada una): subtotal S/ 118, envío S/ 10, total provisional S/ 128. Se puede agregar una desde el catálogo y otra desde el detalle.
 - Datos válidos de ejemplo: Ana Torres, ana@example.com, 987654321, Av. Cayma 123. Probar primero un correo inválido y corregirlo antes de continuar.
 - Pago: la interfaz original ofrece únicamente Tarjeta y Yape, con Tarjeta por defecto. Para demostrar un método inválido, usar la prueba específica de `useCheckout` o, si el estudiante sabe usar el inspector del navegador, agregar temporalmente una opción inválida al selector y seleccionarla. No editar los archivos del proyecto ni presentar como manual una prueba no realizada.
-- Resumen/stock: en una compra aparte agregar Parlante portátil (stock 1) y escribir cantidad 2 en el carrito. Completar los datos y pagar de forma simulada: el servidor debe rechazar con `stock`. La interfaz original permite escribir la cantidad manualmente. Tomar captura del resumen y del mensaje de rechazo.
+- Resumen/stock: en una compra aparte agregar Parlante portátil (stock 1) y escribir cantidad 2 en el carrito. Completar los datos y pagar de forma simulada: el servidor debe rechazar con `stock`. La interfaz del proyecto permite escribir la cantidad manualmente. Tomar captura del resumen y del mensaje de rechazo.
 - Capturar por separado Datos (inválido y corregido), Pago, Resumen, regreso con Atrás y pedido final. La prueba automatizada de método inválido no reemplaza una evidencia visual si el profesor la exige.
 
 ### Procedimiento manual
@@ -790,47 +667,13 @@ npm.cmd run dev
 
 No se debe realizar un pago real. El servidor del proyecto es una simulación.
 
-### EVIDENCIAS REQUERIDAS
+### Evidencias para adjuntar
 
-**Evidencia 9.1 — Filtros combinados**
+- **Evidencia 9.1 — Filtros combinados.** Comando: `npm.cmd run dev`. Mostrar: filtros seleccionados y resultados. [Adjuntar evidencia real si está disponible].
+- **Evidencia 9.2 — Carrito y validación.** Comando: `npm.cmd run dev`. Mostrar: cantidades, total provisional o errores. [Adjuntar evidencia real si está disponible].
+- **Evidencia 9.3 — Persistencia y pedido.** Comando: `npm.cmd run dev`. Mostrar: formulario conservado y confirmación, en capturas separadas. [Adjuntar evidencia real si está disponible].
+- **Evidencia 9.4 — Stock insuficiente.** Comando: `npm.cmd run dev`. Mostrar: cantidad intentada y respuesta. [Adjuntar evidencia real si está disponible].
 
-- **Comando:** `npm.cmd run dev`
-- **Archivo que debe abrirse:** ninguno.
-- **Acción:** buscar `mouse`, seleccionar una categoría y aplicar un precio máximo.
-- **Resultado esperado:** solo productos que cumplan las condiciones activas.
-- **Debe aparecer:** filtros seleccionados y resultados.
-- **Texto sugerido:** «Los filtros se aplican simultáneamente».
-- **Captura:** `[INSERTAR CAPTURA REAL 9.1]`
-
-**Evidencia 9.2 — Carrito y validación**
-
-- **Comando:** `npm.cmd run dev`
-- **Archivo que debe abrirse:** ninguno.
-- **Acción:** agregar productos y escribir datos inválidos en el checkout.
-- **Resultado esperado:** carrito visible y mensajes de validación.
-- **Debe aparecer:** cantidades, total provisional o errores.
-- **Texto sugerido:** «El checkout informa los errores antes de continuar».
-- **Captura:** `[INSERTAR CAPTURA REAL 9.2]`
-
-**Evidencia 9.3 — Persistencia y pedido**
-
-- **Comando:** `npm.cmd run dev`
-- **Archivo que debe abrirse:** ninguno.
-- **Acción:** avanzar, retroceder y completar un pedido ficticio.
-- **Resultado esperado:** datos conservados y pedido simulado creado.
-- **Debe aparecer:** formulario conservado y confirmación, en capturas separadas.
-- **Texto sugerido:** «Los datos sobreviven al cambio de paso y el pedido se confirma».
-- **Captura:** `[INSERTAR CAPTURA REAL 9.3]`
-
-**Evidencia 9.4 — Stock insuficiente**
-
-- **Comando:** `npm.cmd run dev`
-- **Archivo que debe abrirse:** ninguno.
-- **Acción:** intentar pedir más unidades que las disponibles.
-- **Resultado esperado:** rechazo o aviso de stock.
-- **Debe aparecer:** cantidad intentada y respuesta.
-- **Texto sugerido:** «No se permite completar un pedido con stock insuficiente».
-- **Captura:** `[INSERTAR CAPTURA REAL 9.4]`
 
 ---
 
@@ -860,40 +703,13 @@ La salida de la ejecución final recuperada se guardó en:
 C:\Users\Alumno\AppData\Local\Temp\lab14-final-team-gate2.txt
 ```
 
-Además, el estudiante ejecutó por separado `npm.cmd test` y obtuvo `Test Files 9 passed (9)` y `Tests 98 passed (98)`, duración 8.58 s (14:44:08). También ejecutó `npm.cmd run compuerta` en formato texto: 98 aprobadas, 0 fallidas, 4 de 4 pedidos correctos y ACEPTAR, código 0. Las ejecuciones están verificadas por las salidas compartidas; faltan adjuntar capturas si no se han guardado.
+Además, el estudiante ejecutó por separado `npm.cmd test` y obtuvo `Test Files 9 passed (9)` y `Tests 98 passed (98)`, duración 8.58 s (14:44:08). También ejecutó `npm.cmd run compuerta` en formato texto: 98 aprobadas, 0 fallidas, 4 de 4 pedidos correctos y ACEPTAR, código 0. Las cifras corresponden a las salidas registradas en el entregable previo; no se han repetido las suites de Vitest en la revisión del ZIP.
 
-### EVIDENCIAS REQUERIDAS
+### Evidencias para adjuntar
 
-**Evidencia 10.1 — Compuerta principal**
+- **Evidencia 10.1 — Compuerta principal.** Mostrar: resumen JSON y código 0. [Adjuntar evidencia real si está disponible].
+- **Evidencia 10.2 — Pruebas completas independientes.** Mostrar: resumen de Vitest. Estado: ejecución independiente confirmada; adjuntar captura real. [Adjuntar evidencia real si está disponible].
 
-- **Comando:**
-
-```powershell
-npm.cmd run compuerta -- --json
-echo $LASTEXITCODE
-```
-
-- **Archivo que debe abrirse:** ninguno; también puede mostrarse el archivo temporal conservado.
-- **Acción:** ejecutar la compuerta o mostrar la salida guardada.
-- **Resultado registrado:** 98 aprobadas, cero fallidas, cuatro pedidos correctos y `aceptar`.
-- **Debe aparecer:** resumen JSON y código 0.
-- **Texto sugerido:** «La compuerta principal aceptó las pruebas y los pedidos de ejemplo».
-
-**Evidencia 10.2 — Pruebas completas independientes**
-
-- **Comando:**
-
-```powershell
-npm.cmd test
-echo $LASTEXITCODE
-```
-
-- **Archivo que debe abrirse:** ninguno.
-- **Acción:** ejecutar y capturar el resumen.
-- **Resultado esperado:** 98 aprobadas y código 0.
-- **Debe aparecer:** resumen de Vitest.
-- **Texto sugerido:** «Se ejecutó de forma independiente la suite principal».
-- **Estado:** ejecución independiente confirmada; adjuntar captura real.
 
 ---
 
@@ -960,37 +776,18 @@ El subtotal de 1 céntimo procedía del precio alterado. Con envío, el total de
 
 El resultado del replay para precio alterado y el del validador no son iguales porque recorren operaciones distintas: el validador calculó subtotal y envío, mientras que la creación original confiaba en el total recibido.
 
-### EVIDENCIAS REQUERIDAS
+### Evidencias para adjuntar
 
-**Evidencia 11.1 — Suite original de IA**
+- **Evidencia 11.1 — Suite original de IA.** Mostrar: resumen y, de ser posible, lista de fallos. [Adjuntar evidencia real si está disponible].
+- **Evidencia 11.3 — Precio alterado en la IA original.** [Adjuntar evidencia real si está disponible].
+- **Evidencia 11.2 — Pedido con cantidad inválida.** Mostrar: mensaje y código. [Adjuntar evidencia real si está disponible].
 
-- **Comando histórico:** `npm.cmd run test:ai`
-- **Archivo que debe abrirse:** salida o captura original conservada por el estudiante.
-- **Acción:** mostrar el resumen original.
-- **Resultado histórico:** 71 aprobadas y 27 fallidas.
-- **Debe aparecer:** resumen y, de ser posible, lista de fallos.
-- **Texto sugerido:** «La versión inicial de IA no cumplía todas las pruebas».
-- **Importante:** no ejecutar la versión corregida y presentarla como resultado inicial.
-
-**Evidencia 11.3 — Precio alterado en la IA original**
-
-- Comando histórico: `npm.cmd run validar -- pedidos/precio-alterado.json --origen ai --json`.
-- Resultado histórico: subtotal 1, shipping 1000, total 1001, código 0; recuperar la salida compartida, no repetirla como histórica.
-
-**Evidencia 11.2 — Pedido con cantidad inválida**
-
-- **Comando histórico:** `npm.cmd run validar -- pedidos/cantidad-mal.json --origen ai`
-- **Archivo que debe abrirse:** evidencia original conservada.
-- **Acción:** mostrar el error histórico y código 2.
-- **Resultado histórico:** producto desconocido al calcular.
-- **Debe aparecer:** mensaje y código.
-- **Texto sugerido:** «La validación inicial de IA no detectó la línea inválida antes del cálculo».
 
 ---
 
 ## Paso 12. Clasificación de los seis errores
 
-Las líneas de esta tabla corresponden al **estado original de IA**, antes de las correcciones.
+Las líneas de esta tabla corresponden al **estado original de IA**, según el registro histórico del entregable previo. El ZIP final no incluye el historial Git necesario para contrastarlas independientemente.
 
 | N.º | Archivo original | Línea | Prueba o evidencia | Mensaje o resultado observado | Causa | Reproducción |
 |---:|---|---:|---|---|---|---|
@@ -1001,19 +798,12 @@ Las líneas de esta tabla corresponden al **estado original de IA**, antes de la
 | 5 | `src/ai/useCheckout.js` | 17–21 | `back` conserva lo escrito | Esperaba los datos de Ana Torres, pero el formulario estaba vacío | Un efecto reiniciaba el formulario al cambiar de paso | Llenar Datos, avanzar y retroceder |
 | 6 | `src/ai/useCheckout.js` | 50–52 | Dos `submit` en el mismo instante | Tras corregir persistencia: esperaba 1 llamada y recibió 2 | Solo consultaba `submitting` | Invocar dos envíos antes del siguiente render |
 
-Los mensajes exactos de todas las pruebas fallidas de `orderTotal`, `validateOrder` y `createOrder` no quedaron completos en la conversación. La tabla usa resultados y pruebas verificables sin inventar mensajes.
+Los mensajes exactos de todas las pruebas fallidas de `orderTotal`, `validateOrder` y `createOrder` no quedaron completos en el registro histórico. La tabla usa resultados y pruebas verificables sin inventar mensajes.
 
-### EVIDENCIAS REQUERIDAS
+### Evidencias para adjuntar
 
-**Evidencia 12.1 — Código original y prueba**
+- **Evidencia 12.1 — Código original y prueba.** Comando: `git --no-pager log --oneline`. Mostrar: archivo, línea y prueba asociada. [Adjuntar evidencia real si está disponible].
 
-- **Comando:** `git --no-pager log --oneline`
-- **Archivo que debe abrirse:** los archivos originales del commit local conservado.
-- **Acción:** localizar el commit original de IA y mostrar, sin revertir, los fragmentos pertinentes con las herramientas de Git o VS Code.
-- **Resultado esperado:** líneas originales con los fallos.
-- **Debe aparecer:** archivo, línea y prueba asociada.
-- **Texto sugerido:** «Se identificó la causa de cada fallo antes de modificar la versión IA».
-- **Nota:** usar el identificador real del commit original; no se registró aquí su hash.
 
 ---
 
@@ -1038,36 +828,31 @@ Los mensajes exactos de todas las pruebas fallidas de `orderTotal`, `validateOrd
 
 Cuando una respuesta no puede demostrarse desde un módulo, no debe atribuirse una respuesta positiva: se revisa el módulo responsable.
 
-### Decisión humana
+### Matriz de revisión del código corregido
 
-Esta matriz es una **revisión técnica del agente**. La decisión de aceptar o rechazar cada propuesta corresponde al estudiante o revisor humano y debe registrarse por separado.
+Referencias de línea comprobadas en la copia final de `src/ai/`:
 
-### EVIDENCIAS REQUERIDAS
+| Módulo | P1: servidor | P2: formulario | P3: precios y total | P4: doble envío |
+|---|---|---|---|---|
+| `filterProducts.js` | No aplica. | No aplica. | No calcula el total; combina los filtros en L4–7. | No aplica. |
+| `validateOrder.js` | Valida cliente, líneas y pago (L6–39); la invocación en el servidor se comprueba en `createOrder`. | No aplica. | No calcula importes. | No aplica. |
+| `orderTotal.js` | Proporciona el cálculo; su invocación corresponde a `createOrder`. | No aplica. | Sí: precio oficial L7–10, envío inclusivo L12–13. | No aplica. |
+| `createOrder.js` | Sí: vuelve a validar L7–8 y recalcula L9. | No aplica. | Sí: precio del catálogo L12–13, totales calculados L21. | No aplica al hook. |
+| `useCheckout.js` | Envía un pedido al servidor L55; `createOrder` se encarga de revalidar. | Sí: estado único L11, efecto L18–20 y cambios de paso L38 y L46 sin reiniciar el formulario. | L55 calcula un total provisional; no es el total autoritativo. | Sí: referencia L16, guardia L50–51 y liberación L63. |
 
-**Evidencia 13.1 — Revisión de confianza del servidor**
+**Resultado de la revisión técnica:** las seis correcciones se encuentran en el código final. La recomendación técnica es conservarlas. La aceptación formal de las propuestas corresponde al estudiante y debe confirmarse con los diffs y las pruebas reales; no se atribuye aquí una decisión humana que no conste en el registro.
 
-- **Comando:** `git --no-pager show bb8665f -- src/ai/createOrder.js`
-- **Archivo que debe abrirse:** versión original y corregida de `C:\Users\Alumno\Desktop\Lab14 - Empresariales\src\ai\createOrder.js`.
-- **Acción:** comparar validación y cálculo.
-- **Resultado esperado:** identificar las líneas que demuestran la respuesta.
-- **Debe aparecer:** llamada de validación, cálculo y precios del catálogo en la versión corregida.
-- **Texto sugerido:** «La revisión comprueba que el servidor no confíe en el navegador».
+### Evidencias para adjuntar
 
-**Evidencia 13.2 — Formulario y doble envío**
+- **Evidencia 13.1 — Revisión de confianza del servidor.** Comando: `git --no-pager show bb8665f -- src/ai/createOrder.js`. Mostrar: llamada de validación, cálculo y precios del catálogo en la versión corregida. [Adjuntar evidencia real si está disponible].
+- **Evidencia 13.2 — Formulario y doble envío.** Comando: `git --no-pager show bb8665f -- src/ai/useCheckout.js`. Mostrar: diff o comparación equivalente. [Adjuntar evidencia real si está disponible].
 
-- **Comando:** `git --no-pager show bb8665f -- src/ai/useCheckout.js`
-- **Archivo que debe abrirse:** `C:\Users\Alumno\Desktop\Lab14 - Empresariales\src\ai\useCheckout.js`.
-- **Acción:** localizar la persistencia y `inFlight`.
-- **Resultado esperado:** formulario conservado y guardia síncrona.
-- **Debe aparecer:** diff o comparación equivalente.
-- **Texto sugerido:** «La revisión verifica la persistencia y la protección dentro del hook».
-- **Nota:** si el cambio ya está incorporado al commit, comparar con el commit original en lugar del diff de trabajo.
 
 ---
 
 ## Paso 14. Corrección de los seis errores
 
-### Evolución real de la compuerta
+### Evolución registrada de la compuerta
 
 | Etapa | Aprobadas | Fallidas |
 |---|---:|---:|
@@ -1079,7 +864,9 @@ Esta matriz es una **revisión técnica del agente**. La decisión de aceptar o 
 | Corrección 5 | 97 | 1 |
 | Corrección 6 | 98 | 0 |
 
-Estas cifras son las contabilizadas por las **compuertas de IA**. Las pruebas específicas se ejecutaron por separado; no se conservó una ejecución independiente completa de `npm.cmd run test:ai` después de cada arreglo. Sí constan el diagnóstico original, una ejecución independiente intermedia de 85/98 tras la corrección 3 y la final de 98/98. Las cifras de las demás etapas proceden de la compuerta.
+Estas cifras son las contabilizadas por las **compuertas de IA**. Las pruebas específicas se ejecutaron por separado; no se conservó una ejecución independiente completa de `npm.cmd run test:ai` después de cada arreglo. Sí constan el diagnóstico original, una ejecución independiente intermedia de 85/98 tras la corrección 3 y la final de 98/98. Las cifras de las demás etapas proceden de la compuerta. El requisito de ejecutar la suite independiente después de cada arreglo solo puede acreditarse en aquellas etapas con registro conservado.
+
+Los fragmentos de cambios que siguen se reproducen a partir del registro anterior; los cambios finales se verificaron contra `src/ai/`. No sustituyen los diffs históricos de Git.
 
 ### Corrección 1 — Filtros
 
@@ -1227,27 +1014,13 @@ Archivo: `src/ai/useCheckout.js`
 
 Un doble clic simulado en la interfaz puede ocurrir después de que React haya renderizado el botón deshabilitado; en esas condiciones el segundo clic no necesariamente alcanza al hook.
 
-La prueba que detecta la carrera llama dos veces a `submit()` **en el mismo instante**, antes de un nuevo renderizado. Así comprueba la protección dentro del hook y no solo el estado del botón.
+La prueba `dos submit en el mismo instante envían un solo pedido` de `src/test/useCheckout.test.jsx` (L167) detecta la carrera: llama dos veces a `submit()` **en el mismo instante**, antes de un nuevo renderizado. Así comprueba la protección dentro del hook y no solo el estado del botón.
 
-### EVIDENCIAS REQUERIDAS
+### Evidencias para adjuntar
 
-**Evidencia 14.1 — Evolución de correcciones**
+- **Evidencia 14.1 — Evolución de correcciones.** Comando: `Get-Content "$env:TEMP\lab14-ai-fix06-gate.txt"`. Mostrar: total, aprobadas, fallidas y veredicto. [Adjuntar evidencia real si está disponible].
+- **Evidencia 14.2 — Carrera de doble envío.** Comando: `Get-Content "$env:TEMP\lab14-ai-fix05-test.txt"`. Mostrar: nombre de la prueba y mensaje. [Adjuntar evidencia real si está disponible].
 
-- **Comando:** `Get-Content "$env:TEMP\lab14-ai-fix06-gate.txt"`
-- **Archivo que debe abrirse:** los archivos temporales `lab14-ai-fix01-gate.txt` a `lab14-ai-fix06-gate.txt`, si siguen disponibles.
-- **Acción:** mostrar los resultados de cada etapa.
-- **Resultado esperado:** evolución de 72/26 a 98/0.
-- **Debe aparecer:** total, aprobadas, fallidas y veredicto.
-- **Texto sugerido:** «Cada corrección se verificó con la compuerta correspondiente».
-
-**Evidencia 14.2 — Carrera de doble envío**
-
-- **Comando:** `Get-Content "$env:TEMP\lab14-ai-fix05-test.txt"`
-- **Archivo que debe abrirse:** salida intermedia conservada.
-- **Acción:** localizar el fallo de dos llamadas.
-- **Resultado histórico:** se esperaba una llamada y se observaron dos.
-- **Debe aparecer:** nombre de la prueba y mensaje.
-- **Texto sugerido:** «La prueba detectó la carrera antes de añadir la guardia síncrona».
 
 ---
 
@@ -1265,6 +1038,28 @@ La prueba que detecta la carrera llama dos veces a `submit()` **en el mismo inst
 
 La compuerta final registró `ok: true` para los cuatro pedidos. En los objetos exitosos observados no aparecía una diferencia que reportar.
 
+### Verificación actual de los pedidos (4 de diciembre de 2026)
+
+Se ejecutó directamente el validador incluido en el ZIP final, con Node.js `v22.16.0` en el entorno de revisión. Esta versión de Node corresponde a la revisión, no al entorno original del estudiante (`v22.17.1`). Para cada origen se verificaron los cuatro archivos de `pedidos/`.
+
+```powershell
+npm.cmd run validar -- pedidos/ok.json --origen team --json
+npm.cmd run validar -- pedidos/email-malo.json --origen team --json
+npm.cmd run validar -- pedidos/cantidad-mal.json --origen team --json
+npm.cmd run validar -- pedidos/precio-alterado.json --origen team --json
+```
+
+Para la versión IA, repetir los comandos con `--origen ai`. En la revisión se usó la ejecución equivalente `node scripts/validar-pedido.mjs pedidos/<archivo>.json --origen <origen> --json`.
+
+| Pedido | Principal (team) | Código | IA corregida | Código |
+|---|---|---:|---|---:|
+| `ok.json` | S/ 128.00 (envío S/ 10.00) | 0 | S/ 128.00 (envío S/ 10.00) | 0 |
+| `email-malo.json` | `email: email` | 1 | `email: email` | 1 |
+| `cantidad-mal.json` | `lines[0]: stock`, `lines[1]: producto` | 1 | `lines[0]: stock`, `lines[1]: producto` | 1 |
+| `precio-alterado.json` | S/ 599.00 (envío S/ 0.00) | 0 | S/ 599.00 (envío S/ 0.00) | 0 |
+
+Los ocho resultados coinciden con el comportamiento esperado. Los pedidos inválidos no tienen total (`totals: null`); el pedido con precio manipulado se calcula en 59 900 céntimos. Esta verificación directa no sustituye la ejecución de Vitest ni la compuerta completa.
+
 ### ¿Por qué se deben rechazar los pedidos inválidos?
 
 `email-malo.json` contiene un correo que no cumple el formato exigido. `cantidad-mal.json` incluye una línea que supera el stock y otra con un producto inexistente. El servidor debe devolver los errores de validación y no crear estos pedidos. La versión original de IA no respetaba estas reglas. En la compuerta final ambos rechazos coinciden con lo esperado.
@@ -1275,26 +1070,11 @@ Para decidir automáticamente, el agente debe leer `verdict`, `exit_code`, `test
 
 El replay ejecuta pedidos preparados para comprobar resultados de validación y cálculo. No necesariamente interactúa con los filtros de la tienda, navega entre pasos del formulario ni llama simultáneamente al hook. Por eso las pruebas automatizadas de esos comportamientos complementan al replay.
 
-### EVIDENCIAS REQUERIDAS
+### Evidencias para adjuntar
 
-**Evidencia 15.0 — Compuerta original de IA**
+- **Evidencia 15.0 — Compuerta original de IA.** [Adjuntar evidencia real si está disponible].
+- **Evidencia 15.1 — Compuerta IA corregida.** Mostrar: campos de pruebas, pedidos y veredicto. [Adjuntar evidencia real si está disponible].
 
-- Mostrar la salida original de `npm.cmd run compuerta -- --origen ai`: 71 aprobadas, 27 fallidas, 1/4 pedidos correctos, RECHAZAR, código 1. La salida JSON inicial fue compartida por el estudiante. No utilizar una ejecución actual para sustituirla.
-
-**Evidencia 15.1 — Compuerta IA corregida**
-
-- **Comando:**
-
-```powershell
-npm.cmd run compuerta -- --origen ai --json
-echo $LASTEXITCODE
-```
-
-- **Archivo que debe abrirse:** ninguno o `C:\Users\Alumno\AppData\Local\Temp\lab14-ai-fix06-gate.txt`.
-- **Acción:** mostrar el JSON final.
-- **Resultado registrado:** 98 aprobadas, cero fallidas, cuatro pedidos correctos, `aceptar`, código 0.
-- **Debe aparecer:** campos de pruebas, pedidos y veredicto.
-- **Texto sugerido:** «La versión IA corregida superó las pruebas y el replay».
 
 ---
 
@@ -1322,26 +1102,20 @@ Los prompts fueron solicitudes sucesivas para implementar, auditar, corregir y v
 
 ### Propuesta rechazada
 
-**Evidencia pendiente:** no se registró una propuesta de código realmente rechazada por el estudiante. No corresponde inventar un rechazo ni presentar un fallo de prueba como una decisión humana de rechazo.
+**Evidencia no disponible:** el registro no contiene una propuesta real rechazada por el estudiante. El fallo de una prueba no equivale por sí solo a una decisión humana de rechazo.
 
-Para cumplir el paso 16, puede solicitarse a Cline una propuesta alternativa en texto, de un solo módulo, sin editar el proyecto final; el estudiante debe revisar su diff y decidir realmente si la rechaza. Si se verifica la compuerta de la propuesta, hacerlo en una copia de trabajo autorizada, no en la entrega final. Registrar las salidas y la pregunta del contrato que motivó la decisión. No presentar este ejercicio como hecho hasta realizarlo.
+Para cerrar este requisito se necesita recuperar un diff real rechazado o realizar una revisión real de una nueva propuesta de un solo módulo en una copia de trabajo, sin alterar la entrega final. Registrar la propuesta, el veredicto antes y después y la pregunta de AGENTS.md que justifica la decisión.
 
-### EVIDENCIAS REQUERIDAS
+### Evidencias para adjuntar
 
-**Evidencia 16.1 — Uso de Cline y diff**
+- **Evidencia 16.1 — Uso de Cline y diff.** Comando: `git --no-pager status --short`. Mostrar: evidencia real, sin atribuir una decisión no tomada. [Adjuntar evidencia real si está disponible].
 
-- **Comando:** `git --no-pager status --short`
-- **Archivo que debe abrirse:** conversación con Cline y diff correspondiente.
-- **Acción:** mostrar una intervención real, su cambio y su prueba.
-- **Resultado esperado:** correspondencia entre solicitud, archivo y resultado.
-- **Debe aparecer:** evidencia real, sin atribuir una decisión no tomada.
-- **Texto sugerido:** «El agente propuso cambios y las pruebas y la revisión humana comprobaron el resultado».
 
 ---
 
 ## Paso 17. Arquitectura y ubicación de los datos
 
-### Árbol de componentes según el ZIP original
+### Árbol de componentes verificado en la copia final
 
 ```text
 App — useCart(): líneas, cantidad total y operaciones; view: vista actual
@@ -1355,7 +1129,7 @@ App — useCart(): líneas, cantidad total y operaciones; view: vista actual
         └── step, form, errors, submitting, order, error
 ```
 
-App renderiza las vistas Catalog, ProductDetail, CartPanel y Checkout de forma condicional según `view.name`. El hook `useCart` conserva las líneas del carrito en `localStorage`. `Checkout` recibe `placeOrder` y lo inyecta como `createOrder` al hook. Cuando se confirma el pedido, ejecuta `onPlaced`, que corresponde a `cart.clear` en App. La función `placeOrder` simula la red y llama a `createOrder(payload, PRODUCTS)` con el catálogo oficial. Esta estructura se verificó en el código base, cuyos archivos de interfaz no debían modificarse; falta comprobar visualmente la copia final y tomar las capturas.
+App renderiza las vistas Catalog, ProductDetail, CartPanel y Checkout de forma condicional según `view.name`. El hook `useCart` conserva las líneas del carrito en `localStorage`. `Checkout` recibe `placeOrder` y lo inyecta como `createOrder` al hook. Cuando se confirma el pedido, ejecuta `onPlaced`, que corresponde a `cart.clear` en App. La función `placeOrder` simula la red y llama a `createOrder(payload, PRODUCTS)` con el catálogo oficial. Esta estructura se contrastó con los archivos de la copia final. La captura del editor queda por adjuntar.
 
 ### Ubicación de los datos
 
@@ -1368,17 +1142,10 @@ App renderiza las vistas Catalog, ProductDetail, CartPanel y Checkout de forma c
 
 El total quedaría bajo control del cliente. Una persona podría modificar el estado o enviar un valor distinto sin utilizar la pantalla. El servidor debe recalcularlo a partir del catálogo y de cantidades validadas.
 
-### EVIDENCIAS REQUERIDAS
+### Evidencias para adjuntar
 
-**Evidencia 17.1 — Árbol real y props**
+- **Evidencia 17.1 — Árbol real y props.** Comando: `Get-Content .\src\App.jsx`. Mostrar: componentes y relaciones verificables. Estado: árbol contrastado con el ZIP original; captura de la copia final pendiente. [Adjuntar evidencia real si está disponible].
 
-- **Comando:** `Get-Content .\src\App.jsx`
-- **Archivos que deben abrirse:** `C:\Users\Alumno\Desktop\Lab14 - Empresariales\src\App.jsx` y los componentes correspondientes.
-- **Acción:** identificar la composición real y qué props se pasan.
-- **Resultado esperado:** confirmar o corregir el árbol parcial anterior.
-- **Debe aparecer:** componentes y relaciones verificables.
-- **Texto sugerido:** «La aplicación comparte el carrito y delega el estado del checkout al hook».
-- **Estado:** árbol contrastado con el ZIP original; captura de la copia final pendiente.
 
 ---
 
@@ -1417,16 +1184,10 @@ En un backend Django podrían ubicarse la validación del pedido, la consulta de
 
 El proyecto representa un servidor, pero **no realiza pagos reales**. Una compuerta verde demuestra los casos cubiertos por las pruebas y el replay, no garantiza que una tienda real esté lista para cobrar.
 
-### EVIDENCIAS REQUERIDAS
+### Evidencias para adjuntar
 
-**Evidencia 18.1 — Validación y catálogo**
+- **Evidencia 18.1 — Validación y catálogo.** Comando: `npm.cmd test -- createOrder`. Mostrar: uso de `validateOrder`, `orderTotal` y precio del catálogo. [Adjuntar evidencia real si está disponible].
 
-- **Comando:** `npm.cmd test -- createOrder`
-- **Archivo que debe abrirse:** `C:\Users\Alumno\Desktop\Lab14 - Empresariales\src\shop\createOrder.js`.
-- **Acción:** mostrar la revalidación y ejecutar las pruebas.
-- **Resultado esperado:** pruebas aprobadas.
-- **Debe aparecer:** uso de `validateOrder`, `orderTotal` y precio del catálogo.
-- **Texto sugerido:** «El servidor simulado no confía en los importes enviados por el navegador».
 
 ---
 
@@ -1441,42 +1202,29 @@ El proyecto representa un servidor, pero **no realiza pagos reales**. Una compue
 | Implementar creación | Revalidó y recalculó el pedido. | Parche informado; confirmación personal escrita pendiente. | El servidor no debe confiar en el cliente. | `npm.cmd test -- createOrder`: 12/12. |
 | Implementar checkout | Conservó formulario y añadió guardia síncrona. | Revisión final escrita pendiente. | Evitar pérdida de datos y envíos simultáneos. | `npm.cmd test -- useCheckout`: 18/18. |
 | Auditar IA original | Identificó seis fallos. | Clasificación registrada; decisión de aceptación no aplicable. | Conservar evidencia antes de corregir. | Diagnóstico comunicado: 71/98. |
-| Corregir filtros IA | Reemplazó la disyunción por conjunción. | Revisión humana pendiente. | Combinar filtros correctamente. | Compuerta IA: 72/98. |
-| Corregir precio IA | Usó `product.price`. | Revisión humana pendiente. | No confiar en `line.price`. | Compuerta IA: 74/98. |
-| Corregir líneas IA | Añadió validación de producto, cantidad y stock. | Revisión humana pendiente. | Detectar errores antes del cálculo. | Compuerta IA: 85/98. |
-| Corregir servidor IA | Revalidó y recalculó. | Revisión humana pendiente. | Proteger la creación del pedido. | Compuerta IA: 92/98. |
-| Corregir persistencia IA | Eliminó el reinicio al cambiar de paso. | Revisión humana pendiente. | Conservar lo escrito. | Compuerta IA: 97/98. |
-| Corregir doble envío IA | Añadió `useRef` como guardia. | Revisión humana pendiente. | Bloquear dos llamadas simultáneas. | Compuerta IA: 98/98. |
+| Corregir filtros IA | Reemplazó la disyunción por conjunción. | Corrección presente; aceptación personal no registrada. | Combinar filtros correctamente. | Compuerta IA: 72/98. |
+| Corregir precio IA | Usó `product.price`. | Corrección presente; aceptación personal no registrada. | No confiar en `line.price`. | Compuerta IA: 74/98. |
+| Corregir líneas IA | Añadió validación de producto, cantidad y stock. | Corrección presente; aceptación personal no registrada. | Detectar errores antes del cálculo. | Compuerta IA: 85/98. |
+| Corregir servidor IA | Revalidó y recalculó. | Corrección presente; aceptación personal no registrada. | Proteger la creación del pedido. | Compuerta IA: 92/98. |
+| Corregir persistencia IA | Eliminó el reinicio al cambiar de paso. | Corrección presente; aceptación personal no registrada. | Conservar lo escrito. | Compuerta IA: 97/98. |
+| Corregir doble envío IA | Añadió `useRef` como guardia. | Corrección presente; aceptación personal no registrada. | Bloquear dos llamadas simultáneas. | Compuerta IA: 98/98. |
 | Verificar compilación | Ejecutó la compilación final. | No es una decisión de aceptación del diff. | Comprobar que Vite genera la aplicación. | `npm.cmd run build`: código 0. |
 
 **Repositorio:** https://github.com/Alexis-Prieto/Laboratorio-14-Desarrollo-de-Aplicaciones-Empresariales
 
-### EVIDENCIAS REQUERIDAS
+Registro adicional de la revisión actual: se solicitó a ChatGPT analizar la guía y la copia ZIP, verificar el código final y actualizar el entregable. Se contrastaron los diez módulos, las rutas y las cuatro reglas de revisión, y se reprodujeron los cuatro pedidos por cada origen (8/8 resultados esperados). Se conserva la implementación sin cambios; queda a criterio del estudiante aceptar esta revisión documental.
 
-**Evidencia 19.1 — Registro del agente**
+### Evidencias para adjuntar
 
-- **Comando:** `git --no-pager log --oneline`
-- **Archivo que debe abrirse:** conversación real con Cline y repositorio.
-- **Acción:** seleccionar intervenciones reales y relacionarlas con sus pruebas.
-- **Resultado esperado:** trazabilidad sin inventar aprobaciones o rechazos.
-- **Debe aparecer:** solicitud, respuesta, comando y resultado.
-- **Texto sugerido:** «La tabla registra cómo se utilizó la IA y qué evidencias respaldan sus cambios».
+- **Evidencia 19.1 — Registro del agente.** Comando: `git --no-pager log --oneline`. Mostrar: solicitud, respuesta, comando y resultado. [Adjuntar evidencia real si está disponible].
+- **Evidencia 19.2 — Repositorio de entrega.** Comando: `git --no-pager log -1 --oneline`. Mostrar: resultado local y repositorio correspondiente. Estado: comprobar que el hash mostrado corresponde al contenido final antes de capturar. [Adjuntar evidencia real si está disponible].
 
-**Evidencia 19.2 — Repositorio de entrega**
-
-- **Comando:** `git --no-pager log -1 --oneline`
-- **Archivo que debe abrirse:** ninguno; abrir también el repositorio en el navegador.
-- **Acción:** comprobar el commit de entrega y la dirección del repositorio.
-- **Resultado informado por el estudiante:** commit `bb8665f`.
-- **Debe aparecer:** resultado local y repositorio correspondiente.
-- **Texto sugerido:** «El proyecto se entregó en el repositorio indicado».
-- **Estado:** comprobar que el hash mostrado corresponde al contenido final antes de capturar.
 
 ---
 
 # Verificación final y pendientes
 
-**Datos de identificación para el informe oficial:** completar nombre del estudiante, integrantes y distribución real del trabajo. No se dispone de esos datos. Adjuntar las capturas reales y el documento del docente completado antes de subirlo al campus virtual.
+**Estado de entrega:** la implementación está presente y los ocho resultados del validador se comprobaron. Completar los datos de identificación, adjuntar las capturas disponibles y registrar la decisión humana y el rechazo real del paso 16 antes de considerar cerrada la entrega documental. El ZIP no incluye `node_modules`, historial `.git` ni las capturas; las pruebas y compuertas completas se mantienen como resultados históricos registrados, no como nuevas ejecuciones.
 
 ## Resultados disponibles
 
@@ -1488,13 +1236,14 @@ El proyecto representa un servidor, pero **no realiza pagos reales**. Una compue
 | Compuerta IA | 98/98, cuatro pedidos correctos, `aceptar`, código 0 |
 | Compilación final | Exitosa, código 0 |
 | Pruebas específicas finales de `useCheckout` IA | 18/18, código 0 |
-| Commit final | `bb8665f`, salida local confirmada; árbol de trabajo limpio |
-| Publicación en GitHub | URL proporcionada; push exitoso pendiente de confirmación |
+| Commit de implementación anterior | `bb8665f`, según el registro local histórico; no comprobable con el ZIP sin historial Git |
+| Copia del repositorio | ZIP recibido e inspeccionado; identificador del archivo ZIP: `31b0e42b580d8ad43db320481f95b13ebf7a3ad2`. No se comprobó el repositorio remoto en línea. |
+| Validador actual de pedidos | 8/8 resultados esperados, cuatro por cada origen |
 | Pruebas manuales y capturas | Pendientes de documentar con evidencia real |
 | Revisión humana final de los cuatro puntos | Pendiente de registrar por escrito |
 | Propuesta realmente rechazada | No registrada; evidencia pendiente |
 
-### Comandos finales para capturas independientes (las ejecuciones finales ya fueron realizadas)
+### Comandos para obtener evidencias finales
 
 ```powershell
 npm.cmd test
@@ -1513,7 +1262,7 @@ npm.cmd run build
 echo $LASTEXITCODE
 ```
 
-Estas ejecuciones actuales deben identificarse como **finales**. No sustituyen las evidencias históricas que no se guardaron.
+Si se repiten estos comandos, las capturas deben identificarse como **verificaciones finales**, no como resultados históricos previos a las correcciones.
 
 ## Rúbrica: guía de revisión, no calificación
 
@@ -1522,7 +1271,7 @@ Estas ejecuciones actuales deben identificarse como **finales**. No sustituyen l
 | Filtros, validación y total | Pruebas específicas y compuertas aprobadas. | Capturas y revisión del estudiante. |
 | Creación del pedido y checkout | Pruebas de servidor y hook aprobadas. | Pruebas manuales y revisión de diffs. |
 | Revisión de los seis fallos IA | Auditoría y evolución de 71/98 a 98/98. | Registrar decisiones humanas y evidencias que falten. |
-| Arquitectura, seguridad y uso de IA | Explicaciones y registro resumido en este documento. | Árbol verificado en ZIP original; contrastar copia final, capturas y respuestas personales. |
+| Arquitectura, seguridad y uso de IA | Explicaciones y registro resumido en este documento. | Árbol contrastado con el ZIP final; faltan capturas y decisiones personales. |
 
 La calificación corresponde al docente; los resultados técnicos no garantizan una nota.
 
