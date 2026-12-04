@@ -1286,8 +1286,6 @@ La calificación corresponde al docente; los resultados técnicos no garantizan 
 
 # EVIDENCIAS DE IMPLEMENTACIÓN, FUNCIONAMIENTO Y PRUEBAS DEL SISTEMA (capturas)
 
-Capturas obtenidas con apoyo de ChatGPT Work. Las reconstrucciones históricas y las revisiones realizadas posteriormente se identifican en sus respectivos bloques; no representan necesariamente la ejecución original.
-
 ## Bloque 1. Preparación del proyecto
 
 ### E01 — Version Node
