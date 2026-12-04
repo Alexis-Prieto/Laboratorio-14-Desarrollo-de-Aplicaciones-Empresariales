@@ -1283,3 +1283,416 @@ La calificación corresponde al docente; los resultados técnicos no garantizan 
 3. Usar los precios del catálogo y trabajar en céntimos ayuda a evitar importes manipulados o incorrectos.
 4. Las pruebas permitieron encontrar errores que no siempre son visibles al usar la tienda de forma normal.
 5. La IA puede ayudar a programar, pero sus cambios todavía necesitan pruebas y revisión de una persona.
+
+# EVIDENCIAS DE IMPLEMENTACIÓN, FUNCIONAMIENTO Y PRUEBAS DEL SISTEMA (capturas)
+
+Capturas obtenidas con apoyo de ChatGPT Work. Las reconstrucciones históricas y las revisiones realizadas posteriormente se identifican en sus respectivos bloques; no representan necesariamente la ejecución original.
+
+## Bloque 1. Preparación del proyecto
+
+### E01 — Version Node
+
+![E01 — Version Node](evidencias/E01_Version_Node.png)
+
+### E02 — Instalacion de dependencias
+
+![E02 — Instalacion de dependencias](evidencias/E02_Instalacion_de_dependencias.png)
+
+### E03 — Servidor Vite
+
+![E03 — Servidor Vite](evidencias/E03_Servidor_Vite.png)
+
+### E04 — Estructura del proyecto
+
+![E04 — Estructura del proyecto](evidencias/E04_Estructura_del_proyecto.png)
+
+### E05 — Contrato del agente
+
+![E05 — Contrato del agente](evidencias/E05_Contrato_del_agente.png)
+
+### E05B — Preguntas de revision
+
+![E05B — Preguntas de revision](evidencias/E05B_Preguntas_de_revision.png)
+
+## Bloque 2. Comprensión del código
+
+### E06 — Servidor simulado
+
+![E06 — Servidor simulado](evidencias/E06_Servidor_simulado.png)
+
+### E07 — Estado del carrito
+
+![E07 — Estado del carrito](evidencias/E07_Estado_del_carrito.png)
+
+### E08 — Integracion del checkout
+
+![E08 — Integracion del checkout](evidencias/E08_Integracion_del_checkout.png)
+
+## Bloque 3. Pruebas individuales
+
+### E09 — filterProducts
+
+![E09 — filterProducts](evidencias/E09_filterProducts.png)
+
+### E10 — validateOrder
+
+![E10 — validateOrder](evidencias/E10_validateOrder.png)
+
+### E11 — orderTotal
+
+![E11 — orderTotal](evidencias/E11_orderTotal.png)
+
+### E12 — createOrder
+
+![E12 — createOrder](evidencias/E12_createOrder.png)
+
+### E13 — useCheckout
+
+![E13 — useCheckout](evidencias/E13_useCheckout.png)
+
+## Bloque 4. Validador de pedidos
+
+### E14 — Validador ok
+
+![E14 — Validador ok](evidencias/E14_Validador_ok.png)
+
+### E15 — Validador email malo
+
+![E15 — Validador email malo](evidencias/E15_Validador_email_malo.png)
+
+### E16 — Validador cantidad mal
+
+![E16 — Validador cantidad mal](evidencias/E16_Validador_cantidad_mal.png)
+
+### E17 — Validador precio alterado
+
+![E17 — Validador precio alterado](evidencias/E17_Validador_precio_alterado.png)
+
+## Bloque 5. Pruebas en el navegador
+
+### E18 — Catalogo completo
+
+![E18 — Catalogo completo](evidencias/E18_Catalogo_completo.png)
+
+### E19 — Busqueda MOUSE
+
+![E19 — Busqueda MOUSE](evidencias/E19_Busqueda_MOUSE.png)
+
+### E20 — Filtros incompatibles
+
+![E20 — Filtros incompatibles](evidencias/E20_Filtros_incompatibles.png)
+
+### E21 — Tres filtros
+
+![E21 — Tres filtros](evidencias/E21_Tres_filtros.png)
+
+### E22 — Agregar catalogo
+
+![E22 — Agregar catalogo](evidencias/E22_Agregar_catalogo.png)
+
+### E23 — Agregar detalle
+
+![E23 — Agregar detalle](evidencias/E23_Agregar_detalle.png)
+
+### E24 — Total provisional
+
+![E24 — Total provisional](evidencias/E24_Total_provisional.png)
+
+### E25 — Envio gratuito
+
+![E25 — Envio gratuito](evidencias/E25_Envio_gratuito.png)
+
+### E26 — Datos invalidos
+
+![E26 — Datos invalidos](evidencias/E26_Datos_invalidos.png)
+
+### E27 — Datos completados
+
+![E27 — Datos completados](evidencias/E27_Datos_completados.png)
+
+### E28 — Pago Yape
+
+![E28 — Pago Yape](evidencias/E28_Pago_Yape.png)
+
+### E29 — Medio inexistente
+
+![E29 — Medio inexistente](evidencias/E29_Medio_inexistente.png)
+
+### E29B — Rechazo pago controlado
+
+![E29B — Rechazo pago controlado](evidencias/E29B_Rechazo_pago_controlado.png)
+
+### E30 — Persistencia formulario
+
+![E30 — Persistencia formulario](evidencias/E30_Persistencia_formulario.png)
+
+### E31 — Resumen
+
+![E31 — Resumen](evidencias/E31_Resumen.png)
+
+### E32 — Pedido creado
+
+![E32 — Pedido creado](evidencias/E32_Pedido_creado.png)
+
+### E33 — Stock parlante
+
+![E33 — Stock parlante](evidencias/E33_Stock_parlante.png)
+
+### E34 — Cantidad superior
+
+![E34 — Cantidad superior](evidencias/E34_Cantidad_superior.png)
+
+### E35 — Rechazo stock
+
+![E35 — Rechazo stock](evidencias/E35_Rechazo_stock.png)
+
+## Bloque 6. Compuerta principal
+
+### E36 — Pruebas principales
+
+![E36 — Pruebas principales](evidencias/E36_Pruebas_principales.png)
+
+### E37 — Compuerta principal
+
+![E37 — Compuerta principal](evidencias/E37_Compuerta_principal.png)
+
+### E38 — Compuerta principal JSON
+
+![E38 — Compuerta principal JSON](evidencias/E38_Compuerta_principal_JSON.png)
+
+## Bloque 7. Correcciones de IA
+
+### E39 — Combinacion de filtros
+
+![E39 — Combinacion de filtros](evidencias/E39_Combinacion_de_filtros.png)
+
+### E40 — Total con catalogo
+
+![E40 — Total con catalogo](evidencias/E40_Total_con_catalogo.png)
+
+### E41 — Validacion de las lineas
+
+![E41 — Validacion de las lineas](evidencias/E41_Validacion_de_las_lineas.png)
+
+### E42 — Servidor valida y recalcula
+
+![E42 — Servidor valida y recalcula](evidencias/E42_Servidor_valida_y_recalcula.png)
+
+### E43 — Persistencia del formulario
+
+![E43 — Persistencia del formulario](evidencias/E43_Persistencia_del_formulario.png)
+
+### E44 — Guardia de doble envio
+
+![E44 — Guardia de doble envio](evidencias/E44_Guardia_de_doble_envio.png)
+
+### E44B — Referencia sincrona
+
+![E44B — Referencia sincrona](evidencias/E44B_Referencia_sincrona.png)
+
+### E45 — Doble envio simultaneo
+
+![E45 — Doble envio simultaneo](evidencias/E45_Doble_envio_simultaneo.png)
+
+### E46 — Pruebas IA
+
+![E46 — Pruebas IA](evidencias/E46_Pruebas_IA.png)
+
+### E47 — Validador cantidad mal
+
+![E47 — Validador cantidad mal](evidencias/E47_Validador_cantidad_mal.png)
+
+### E48 — Validador precio alterado
+
+![E48 — Validador precio alterado](evidencias/E48_Validador_precio_alterado.png)
+
+### E49 — Compuerta IA
+
+![E49 — Compuerta IA](evidencias/E49_Compuerta_IA.png)
+
+### E50 — Compuerta IA JSON
+
+![E50 — Compuerta IA JSON](evidencias/E50_Compuerta_IA_JSON.png)
+
+## Bloque 8. Evidencias históricas y revisión de IA
+
+Las evidencias históricas corresponden a estados recuperados del repositorio o reconstrucciones aisladas. La propuesta actual se identifica por separado.
+
+### E51 — Historial Git
+
+![E51 — Historial Git](evidencias/E51_Historial_Git.png)
+
+### E52 — Diff filterProducts
+
+![E52 — Diff filterProducts](evidencias/E52_Diff_filterProducts.png)
+
+### E52B — Diff orderTotal
+
+![E52B — Diff orderTotal](evidencias/E52B_Diff_orderTotal.png)
+
+### E52C — Diff validateOrder
+
+![E52C — Diff validateOrder](evidencias/E52C_Diff_validateOrder.png)
+
+### E52D — Diff createOrder
+
+![E52D — Diff createOrder](evidencias/E52D_Diff_createOrder.png)
+
+### E52E — Diff useCheckout
+
+![E52E — Diff useCheckout](evidencias/E52E_Diff_useCheckout.png)
+
+### E53A — Suite principal inicial
+
+![E53A — Suite principal inicial](evidencias/E53A_Suite_principal_inicial.png)
+
+### E53B — Validador inicial ok
+
+![E53B — Validador inicial ok](evidencias/E53B_Validador_inicial_ok.png)
+
+### E53C — Validador inicial email malo
+
+![E53C — Validador inicial email malo](evidencias/E53C_Validador_inicial_email_malo.png)
+
+### E53D — Suite IA original
+
+![E53D — Suite IA original](evidencias/E53D_Suite_IA_original.png)
+
+### E53E — Compuerta IA original
+
+![E53E — Compuerta IA original](evidencias/E53E_Compuerta_IA_original.png)
+
+### E53F — IA original cantidad mal
+
+![E53F — IA original cantidad mal](evidencias/E53F_IA_original_cantidad_mal.png)
+
+### E53G — IA original precio alterado
+
+![E53G — IA original precio alterado](evidencias/E53G_IA_original_precio_alterado.png)
+
+### E53H — Reproduccion arreglo 1 filterProducts
+
+![E53H — Reproduccion arreglo 1 filterProducts](evidencias/E53H_Reproduccion_arreglo_1_filterProducts.png)
+
+### E53I — Reproduccion arreglo 2 orderTotal
+
+![E53I — Reproduccion arreglo 2 orderTotal](evidencias/E53I_Reproduccion_arreglo_2_orderTotal.png)
+
+### E53J — Reproduccion arreglo 3 validateOrder
+
+![E53J — Reproduccion arreglo 3 validateOrder](evidencias/E53J_Reproduccion_arreglo_3_validateOrder.png)
+
+### E53K — Reproduccion arreglo 4 createOrder
+
+![E53K — Reproduccion arreglo 4 createOrder](evidencias/E53K_Reproduccion_arreglo_4_createOrder.png)
+
+### E53L — Reproduccion arreglo 5 useCheckout
+
+![E53L — Reproduccion arreglo 5 useCheckout](evidencias/E53L_Reproduccion_arreglo_5_useCheckout.png)
+
+### E53M — Reproduccion arreglo 6 useCheckout
+
+![E53M — Reproduccion arreglo 6 useCheckout](evidencias/E53M_Reproduccion_arreglo_6_useCheckout.png)
+
+### E53N — Compuerta de la reconstruccion final
+
+![E53N — Compuerta de la reconstruccion final](evidencias/E53N_Compuerta_de_la_reconstruccion_final.png)
+
+### E53O — Filtro en primer commit
+
+![E53O — Filtro en primer commit](evidencias/E53O_Filtro_en_primer_commit.png)
+
+### E53P — Total inicial
+
+![E53P — Total inicial](evidencias/E53P_Total_inicial.png)
+
+### E53Q — Checkout inicial
+
+![E53Q — Checkout inicial](evidencias/E53Q_Checkout_inicial.png)
+
+### E53R — Clasificacion de fallos 1 a 3
+
+![E53R — Clasificacion de fallos 1 a 3](evidencias/E53R_Clasificacion_de_fallos_1_a_3.png)
+
+### E53S — Clasificacion de fallos 4 a 6
+
+![E53S — Clasificacion de fallos 4 a 6](evidencias/E53S_Clasificacion_de_fallos_4_a_6.png)
+
+### E53T — Revision del codigo IA original
+
+![E53T — Revision del codigo IA original](evidencias/E53T_Revision_del_codigo_IA_original.png)
+
+### E53U — Revision del codigo corregido
+
+![E53U — Revision del codigo corregido](evidencias/E53U_Revision_del_codigo_corregido.png)
+
+### E54 — Propuesta actual de indice por ID
+
+![E54 — Propuesta actual de indice por ID](evidencias/E54_Propuesta_actual_de_indice_por_ID.png)
+
+### E54A — Compuerta antes de la propuesta
+
+![E54A — Compuerta antes de la propuesta](evidencias/E54A_Compuerta_antes_de_la_propuesta.png)
+
+### E54B — Medicion previa de busqueda
+
+![E54B — Medicion previa de busqueda](evidencias/E54B_Medicion_previa_de_busqueda.png)
+
+### E54C — Prueba del modulo con indice
+
+![E54C — Prueba del modulo con indice](evidencias/E54C_Prueba_del_modulo_con_indice.png)
+
+### E54D — Compuerta con el indice
+
+![E54D — Compuerta con el indice](evidencias/E54D_Compuerta_con_el_indice.png)
+
+### E54E — Medicion del indice propuesto
+
+![E54E — Medicion del indice propuesto](evidencias/E54E_Medicion_del_indice_propuesto.png)
+
+### E54F — Decision sobre la propuesta actual
+
+![E54F — Decision sobre la propuesta actual](evidencias/E54F_Decision_sobre_la_propuesta_actual.png)
+
+### E54G — Registro de uso historico del agente
+
+![E54G — Registro de uso historico del agente](evidencias/E54G_Registro_de_uso_historico_del_agente.png)
+
+### E54H — Tabla de uso de IA publicada
+
+![E54H — Tabla de uso de IA publicada](evidencias/E54H_Tabla_de_uso_de_IA_publicada.png)
+
+## Bloque 9. Verificación final
+
+### E55 — Estado de App
+
+![E55 — Estado de App](evidencias/E55_Estado_de_App.png)
+
+### E55B — Arbol de vistas
+
+![E55B — Arbol de vistas](evidencias/E55B_Arbol_de_vistas.png)
+
+### E55C — Arquitectura
+
+![E55C — Arquitectura](evidencias/E55C_Arquitectura.png)
+
+### E55D — Validacion e idempotencia
+
+![E55D — Validacion e idempotencia](evidencias/E55D_Validacion_e_idempotencia.png)
+
+### E56 — Compilacion
+
+![E56 — Compilacion](evidencias/E56_Compilacion.png)
+
+### E57 — Estado final y remoto
+
+![E57 — Estado final y remoto](evidencias/E57_Estado_final_y_remoto.png)
+
+### E58 — GitHub
+
+![E58 — GitHub](evidencias/E58_GitHub.png)
+
+### E58B — GitHub
+
+![E58B — GitHub](evidencias/E58B_GitHub.png)
+
